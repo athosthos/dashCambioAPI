@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 487.5,
+            "y": 0
+          },
+          "nodeIndex": "moedas",
+          "nodeLineageTag": "077a92fc-25f1-4ad8-b57a-a99a7412ff9f",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 101.5,
+            "y": 578.75
+          },
+          "nodeIndex": "CAD",
+          "nodeLineageTag": "4bc29048-ef42-464e-b3ce-efc5fdba2d7f",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 484.25,
+            "y": 600
+          },
+          "nodeIndex": "CHF",
+          "nodeLineageTag": "ed4c6433-773d-4925-9a8e-e08dc287735d",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 857,
+            "y": 572.5
+          },
+          "nodeIndex": "EUR",
+          "nodeLineageTag": "a207151e-f86b-44e9-92b2-6a17bbd700d7",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 883.5,
+            "y": 182.5
+          },
+          "nodeIndex": "GBP",
+          "nodeLineageTag": "54555d2f-09ba-4119-8499-6b63c951fd25",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 70,
+            "y": 202.5
+          },
+          "nodeIndex": "USD",
+          "nodeLineageTag": "8d178d24-2efa-4a3d-8d8d-ea7c92036281",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 486.5,
+            "y": 252.5
+          },
+          "nodeIndex": "fatoCotacoes",
+          "nodeLineageTag": "4332345b-3957-4719-ba66-240839deb269",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 80,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

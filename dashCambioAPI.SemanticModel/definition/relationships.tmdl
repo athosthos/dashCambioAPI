@@ -1,0 +1,64 @@
+relationship 4acc79b9-66dd-42e0-b1bd-8b7e646b244f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CAD.'cotacoes.data_hora_cotacao'
+	toColumn: LocalDateTable_ef301c05-f50c-43d1-b29f-146c3ba868ab.Date
+
+relationship a2022bbd-8e2d-479d-a4ab-7187cf9dd9f5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CAD.data
+	toColumn: LocalDateTable_cd05fdfa-8b3c-45b0-b86c-420202cf6912.Date
+
+relationship aa585462-e368-451b-b3b5-b623af52da92
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CHF.'cotacoes.data_hora_cotacao'
+	toColumn: LocalDateTable_d0d767c0-bde6-4d3d-a9ca-d281eec9fe62.Date
+
+relationship f19c7d8e-6402-470b-8e10-ee856b497254
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CHF.data
+	toColumn: LocalDateTable_cd05e342-1aa3-431f-9479-d2ce7839752c.Date
+
+relationship 931f6da7-8e85-4779-a33f-12876a86c8e4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: EUR.'cotacoes.data_hora_cotacao'
+	toColumn: LocalDateTable_8a62a1b0-3694-4a40-be19-5f5410ce1025.Date
+
+relationship 20ad54cc-0fd1-49e9-bd17-66323331b4d8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: EUR.data
+	toColumn: LocalDateTable_9cf35da0-4967-46b1-807c-484f03627d0d.Date
+
+relationship f2f339c7-ebf7-4652-a347-60c2cc90ee12
+	joinOnDateBehavior: datePartOnly
+	fromColumn: GBP.'cotacoes.data_hora_cotacao'
+	toColumn: LocalDateTable_65f39815-95a1-40e2-aa57-407f7bc133e6.Date
+
+relationship 580ff9a1-d647-4fa4-bdc7-5dcbe839f580
+	joinOnDateBehavior: datePartOnly
+	fromColumn: GBP.data
+	toColumn: LocalDateTable_3f5af61c-0cfc-45bb-91c4-f5cb71c28838.Date
+
+relationship 12409150-f0f1-4087-92c7-c723dcf369e1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: USD.'cotacoes.data_hora_cotacao'
+	toColumn: LocalDateTable_ccfe07f8-d29f-4e7d-ac79-81d64fee095e.Date
+
+relationship 00847beb-9b69-4087-aa5f-3e905fbe5a8c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: USD.data
+	toColumn: LocalDateTable_a28093d6-0cc6-44f2-bd6e-b2a1dafea0f4.Date
+
+relationship 9d2f101a-20e4-4be5-bd04-ad7c4c6f58ff
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fatoCotacoes.'cotacoes.data_hora_cotacao'
+	toColumn: LocalDateTable_156a449b-2e2c-44fb-a2ac-90ac7e5a5b7c.Date
+
+relationship 346e58ec-17ce-4f01-9eab-ea52209fc7d2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fatoCotacoes.data
+	toColumn: LocalDateTable_149d6afe-8863-4ad1-b462-a6fdb5c43f5d.Date
+
+relationship e8b1452c-4c85-63bd-bf24-5a332f0b2ec6
+	fromColumn: fatoCotacoes.moeda
+	toColumn: moedas.simbolo
+

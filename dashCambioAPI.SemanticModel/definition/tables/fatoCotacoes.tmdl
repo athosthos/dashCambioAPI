@@ -1,0 +1,101 @@
+table fatoCotacoes
+	lineageTag: 4332345b-3957-4719-ba66-240839deb269
+
+	column 'cotacoes.paridade_compra'
+		dataType: double
+		lineageTag: 23bea5b8-3ae3-40d7-97e1-76ea3d72eab1
+		summarizeBy: sum
+		sourceColumn: cotacoes.paridade_compra
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'cotacoes.paridade_venda'
+		dataType: double
+		lineageTag: ced34af1-2117-4052-957f-ab3cdaac628b
+		summarizeBy: sum
+		sourceColumn: cotacoes.paridade_venda
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'cotacoes.cotacao_compra'
+		dataType: double
+		lineageTag: 6f3101ff-ec55-4265-a5c7-80961ee4556e
+		summarizeBy: sum
+		sourceColumn: cotacoes.cotacao_compra
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'cotacoes.cotacao_venda'
+		dataType: double
+		lineageTag: a6a3cb18-bd5e-4004-a86d-a753723e57c5
+		summarizeBy: sum
+		sourceColumn: cotacoes.cotacao_venda
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'cotacoes.data_hora_cotacao'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a0b08c2a-74d1-4510-9a92-e58077eb2262
+		summarizeBy: none
+		sourceColumn: cotacoes.data_hora_cotacao
+
+		variation Variation
+			isDefault
+			relationship: 9d2f101a-20e4-4be5-bd04-ad7c4c6f58ff
+			defaultHierarchy: LocalDateTable_156a449b-2e2c-44fb-a2ac-90ac7e5a5b7c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cotacoes.tipo_boletim'
+		dataType: string
+		lineageTag: 008e5239-4385-4ffd-b79b-d31b35eb4454
+		summarizeBy: none
+		sourceColumn: cotacoes.tipo_boletim
+
+		annotation SummarizationSetBy = Automatic
+
+	column moeda
+		dataType: string
+		lineageTag: 61b4d565-33c5-4e52-a168-91c2d8585027
+		summarizeBy: none
+		sourceColumn: moeda
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 15082f24-b3ca-4ed1-a423-c93c02c602e4
+		summarizeBy: none
+		sourceColumn: data
+
+		variation Variation
+			isDefault
+			relationship: 346e58ec-17ce-4f01-9eab-ea52209fc7d2
+			defaultHierarchy: LocalDateTable_149d6afe-8863-4ad1-b462-a6fdb5c43f5d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fatoCotacoes = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.Combine({CAD, CHF, EUR, GBP, USD})
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

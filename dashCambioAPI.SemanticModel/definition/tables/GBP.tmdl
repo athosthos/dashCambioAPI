@@ -1,0 +1,105 @@
+table GBP
+	lineageTag: 54555d2f-09ba-4119-8499-6b63c951fd25
+
+	column 'cotacoes.paridade_compra'
+		dataType: double
+		lineageTag: 6918ae83-46eb-43a0-aa40-8360385706cc
+		summarizeBy: sum
+		sourceColumn: cotacoes.paridade_compra
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'cotacoes.paridade_venda'
+		dataType: double
+		lineageTag: 569a2ac9-8393-49b1-96e4-5c091b5922c4
+		summarizeBy: sum
+		sourceColumn: cotacoes.paridade_venda
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'cotacoes.cotacao_compra'
+		dataType: double
+		lineageTag: 5725514d-78e8-49de-90f9-97aeef9a7b8b
+		summarizeBy: sum
+		sourceColumn: cotacoes.cotacao_compra
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'cotacoes.cotacao_venda'
+		dataType: double
+		lineageTag: 7d661962-55cb-47a9-9ba6-96a0259f27b1
+		summarizeBy: sum
+		sourceColumn: cotacoes.cotacao_venda
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'cotacoes.data_hora_cotacao'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e2bd66f0-d7f0-4758-8436-4e76b3e64495
+		summarizeBy: none
+		sourceColumn: cotacoes.data_hora_cotacao
+
+		variation Variation
+			isDefault
+			relationship: f2f339c7-ebf7-4652-a347-60c2cc90ee12
+			defaultHierarchy: LocalDateTable_65f39815-95a1-40e2-aa57-407f7bc133e6.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cotacoes.tipo_boletim'
+		dataType: string
+		lineageTag: a500bada-3afb-4cc3-9df1-ca7cc54eb66a
+		summarizeBy: none
+		sourceColumn: cotacoes.tipo_boletim
+
+		annotation SummarizationSetBy = Automatic
+
+	column moeda
+		dataType: string
+		lineageTag: f53e0d61-3389-4084-991b-3597d010f7d2
+		summarizeBy: none
+		sourceColumn: moeda
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f8af94d7-3e7d-4422-956d-52ab60cb3fc6
+		summarizeBy: none
+		sourceColumn: data
+
+		variation Variation
+			isDefault
+			relationship: 580ff9a1-d647-4fa4-bdc7-5dcbe839f580
+			defaultHierarchy: LocalDateTable_3f5af61c-0cfc-45bb-91c4-f5cb71c28838.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition GBP = m
+		mode: import
+		source =
+				let
+				    Fonte = Json.Document(Web.Contents("https://brasilapi.com.br/api/cambio/v1/cotacao/GBP/2025-12-23")),
+				    #"Convertido para Tabela" = Table.FromRecords({Fonte}),
+				    #"cotacoes Expandido" = Table.ExpandListColumn(#"Convertido para Tabela", "cotacoes"),
+				    #"cotacoes Expandido1" = Table.ExpandRecordColumn(#"cotacoes Expandido", "cotacoes", {"paridade_compra", "paridade_venda", "cotacao_compra", "cotacao_venda", "data_hora_cotacao", "tipo_boletim"}, {"cotacoes.paridade_compra", "cotacoes.paridade_venda", "cotacoes.cotacao_compra", "cotacoes.cotacao_venda", "cotacoes.data_hora_cotacao", "cotacoes.tipo_boletim"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"cotacoes Expandido1",{{"cotacoes.paridade_compra", type number}, {"cotacoes.paridade_venda", type number}, {"cotacoes.cotacao_compra", type number}, {"cotacoes.cotacao_venda", type number}, {"cotacoes.data_hora_cotacao", type datetime}, {"cotacoes.tipo_boletim", type text}, {"moeda", type text}, {"data", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

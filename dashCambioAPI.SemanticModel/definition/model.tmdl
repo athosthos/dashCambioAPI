@@ -1,0 +1,38 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["moedas","CAD","CHF","EUR","GBP","USD","fatoCotacoes"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table moedas
+ref table CAD
+ref table DateTableTemplate_6d50ead9-3661-491e-9e21-8bbc04885cdd
+ref table LocalDateTable_ef301c05-f50c-43d1-b29f-146c3ba868ab
+ref table LocalDateTable_cd05fdfa-8b3c-45b0-b86c-420202cf6912
+ref table CHF
+ref table LocalDateTable_d0d767c0-bde6-4d3d-a9ca-d281eec9fe62
+ref table LocalDateTable_cd05e342-1aa3-431f-9479-d2ce7839752c
+ref table EUR
+ref table LocalDateTable_8a62a1b0-3694-4a40-be19-5f5410ce1025
+ref table LocalDateTable_9cf35da0-4967-46b1-807c-484f03627d0d
+ref table GBP
+ref table LocalDateTable_65f39815-95a1-40e2-aa57-407f7bc133e6
+ref table LocalDateTable_3f5af61c-0cfc-45bb-91c4-f5cb71c28838
+ref table USD
+ref table LocalDateTable_ccfe07f8-d29f-4e7d-ac79-81d64fee095e
+ref table LocalDateTable_a28093d6-0cc6-44f2-bd6e-b2a1dafea0f4
+ref table fatoCotacoes
+ref table LocalDateTable_156a449b-2e2c-44fb-a2ac-90ac7e5a5b7c
+ref table LocalDateTable_149d6afe-8863-4ad1-b462-a6fdb5c43f5d
+
+ref cultureInfo pt-BR
+

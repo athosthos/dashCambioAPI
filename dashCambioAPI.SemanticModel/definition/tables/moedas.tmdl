@@ -1,0 +1,56 @@
+table moedas
+	lineageTag: 077a92fc-25f1-4ad8-b57a-a99a7412ff9f
+
+	measure 'Chamada URL' = "https://brasilapi.com.br/api/cambio/v1/cotacao/"&SELECTEDVALUE(moedas[simbolo])&"/"&"2025-12-23"
+		lineageTag: 6c913733-c67b-4912-8b62-df29abdcb566
+
+	measure 'Cotação de Compra' = CALCULATE(SUM(fatoCotacoes[cotacoes.cotacao_compra]), fatoCotacoes[cotacoes.tipo_boletim] = "ABERTURA")
+		lineageTag: b030b91a-348f-420d-83ec-a4b49205f1c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cotação de Venda' = CALCULATE(SUM(fatoCotacoes[cotacoes.cotacao_venda]), fatoCotacoes[cotacoes.tipo_boletim] = "ABERTURA")
+		lineageTag: a366a3f2-5702-4a9b-af7b-b879700c01d7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column simbolo
+		dataType: string
+		lineageTag: f72ad6f2-df90-4592-9185-b5d0f97b21f4
+		summarizeBy: none
+		sourceColumn: simbolo
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 4803f877-a0ad-436b-b44e-b503b66162e9
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_moeda
+		dataType: string
+		lineageTag: a6a0d7f1-80bc-431c-8dde-b6306894715d
+		summarizeBy: none
+		sourceColumn: tipo_moeda
+
+		annotation SummarizationSetBy = Automatic
+
+	partition moedas = m
+		mode: import
+		source =
+				let
+				    Fonte = Json.Document(Web.Contents("https://brasilapi.com.br/api/cambio/v1/moedas")),
+				    #"Convertido para Tabela" = Table.FromList(Fonte, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Column1 Expandido" = Table.ExpandRecordColumn(#"Convertido para Tabela", "Column1", {"simbolo", "nome", "tipo_moeda"}, {"simbolo", "nome", "tipo_moeda"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Column1 Expandido",{{"simbolo", type text}, {"nome", type text}, {"tipo_moeda", type text}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([nome] = "Dólar canadense" or [nome] = "Dólar dos Estados Unidos" or [nome] = "Euro" or [nome] = "Franco suíço" or [nome] = "Libra Esterlina"))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
